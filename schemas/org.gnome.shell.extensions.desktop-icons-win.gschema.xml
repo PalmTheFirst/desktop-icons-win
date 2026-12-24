@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.desktop-icons-win.IconSizePreset">
+    <value nick="small" value="0"/>
+    <value nick="medium" value="1"/>
+    <value nick="large" value="2"/>
+    <value nick="custom" value="3"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.desktop-icons-win.SortBy">
+    <value nick="name" value="0"/>
+    <value nick="size" value="1"/>
+    <value nick="type" value="2"/>
+    <value nick="modified" value="3"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.desktop-icons-win.SortOrder">
+    <value nick="ascending" value="0"/>
+    <value nick="descending" value="1"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.desktop-icons-win.StartCorner">
+    <value nick="top-left" value="0"/>
+    <value nick="top-right" value="1"/>
+    <value nick="bottom-left" value="2"/>
+    <value nick="bottom-right" value="3"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.desktop-icons-win.FillDirection">
+    <value nick="vertical" value="0"/>
+    <value nick="horizontal" value="1"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.desktop-icons-win.MultiMonitorMode">
+    <value nick="primary" value="0"/>
+    <value nick="all" value="1"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.desktop-icons-win"
+          path="/org/gnome/shell/extensions/desktop-icons-win/">
+
+    <key name="show-desktop-icons" type="b">
+      <default>true</default>
+      <summary>Show desktop icons</summary>
+      <description>Toggle visibility of all icons on the desktop.</description>
+    </key>
+
+    <key name="icon-size-preset" enum="org.gnome.shell.extensions.desktop-icons-win.IconSizePreset">
+      <default>'medium'</default>
+      <summary>Icon size preset</summary>
+      <description>Preset size for desktop icons (small, medium, large, custom).</description>
+    </key>
+
+    <key name="custom-icon-size" type="i">
+      <range min="24" max="128"/>
+      <default>48</default>
+      <summary>Custom icon size in pixels</summary>
+      <description>Icon size in pixels when icon-size-preset is set to custom.</description>
+    </key>
+
+    <key name="label-font-size" type="i">
+      <range min="9" max="20"/>
+      <default>11</default>
+      <summary>Label font size (pt)</summary>
+      <description>Font size of the icon filename labels in points.</description>
+    </key>
+
+    <key name="label-max-lines" type="i">
+      <range min="1" max="4"/>
+      <default>2</default>
+      <summary>Maximum label lines</summary>
+      <description>Maximum number of lines shown below an icon before ellipsizing.</description>
+    </key>
+
+    <key name="grid-spacing" type="i">
+      <range min="4" max="40"/>
+      <default>10</default>
+      <summary>Grid spacing in pixels</summary>
+      <description>Spacing between desktop grid cells.</description>
+    </key>
+
+    <key name="show-thumbnails" type="b">
+      <default>true</default>
+      <summary>Show image thumbnails</summary>
+      <description>Render preview thumbnails for supported image files.</description>
+    </key>
+
+    <key name="show-hidden-files" type="b">
+      <default>false</default>
+      <summary>Show hidden files</summary>
+      <description>Display dotfiles and hidden items on the desktop.</description>
+    </key>
+
+    <key name="show-file-extensions" type="b">
+      <default>true</default>
+      <summary>Show file name extensions</summary>
+      <description>Show file extensions such as .txt or .png in icon labels.</description>
+    </key>
+
+    <key name="show-emblems" type="b">
+      <default>true</default>
+      <summary>Show shortcut and link emblems</summary>
+      <description>Display small badge icons for symlinks, desktop shortcuts, and untrusted launchers.</description>
+    </key>
+
+    <key name="auto-arrange" type="b">
+      <default>false</default>
+      <summary>Auto arrange icons</summary>
+      <description>Automatically pack and sort all icons without empty gaps.</description>
+    </key>
+
+    <key name="align-to-grid" type="b">
+      <default>true</default>
+      <summary>Align icons to grid</summary>
+      <description>Snap icons cleanly to grid cells when placing or moving them.</description>
+    </key>
+
+    <key name="sort-by" enum="org.gnome.shell.extensions.desktop-icons-win.SortBy">
+      <default>'name'</default>
+      <summary>Sort criterion</summary>
+      <description>Sort desktop icons by name, size, type, or modification date.</description>
+    </key>
+
+    <key name="sort-order" enum="org.gnome.shell.extensions.desktop-icons-win.SortOrder">
+      <default>'ascending'</default>
+      <summary>Sort direction</summary>
+      <description>Sort desktop icons in ascending or descending order.</description>
+    </key>
+
+    <key name="folders-first" type="b">
+      <default>true</default>
+      <summary>Keep folders before files</summary>
+      <description>Place system icons and folders before regular files when sorting.</description>
+    </key>
+
+    <key name="start-corner" enum="org.gnome.shell.extensions.desktop-icons-win.StartCorner">
+      <default>'top-left'</default>
+      <summary>Start corner</summary>
+      <description>Corner from which desktop icons start filling the screen.</description>
+    </key>
+
+    <key name="fill-direction" enum="org.gnome.shell.extensions.desktop-icons-win.FillDirection">
+      <default>'vertical'</default>
+      <summary>Fill direction</summary>
+      <description>Arrange icons column-by-column (vertical) or row-by-row (horizontal).</description>
+    </key>
+
+    <key name="multi-monitor-mode" enum="org.gnome.shell.extensions.desktop-icons-win.MultiMonitorMode">
+      <default>'primary'</default>
+      <summary>Multi-monitor mode</summary>
+      <description>Show desktop icons only on the primary monitor or across all monitors.</description>
+    </key>
+
+    <key name="show-computer" type="b">
+      <default>true</default>
+      <summary>Show This PC icon</summary>
+      <description>Display the This PC / Computer icon on the desktop to inspect drives, disk space, and network shares.</description>
+    </key>
+
+    <key name="show-home" type="b">
+      <default>true</default>
+      <summary>Show Home folder icon</summary>
+      <description>Display a shortcut icon for the user Home folder.</description>
+    </key>
+
+    <key name="show-trash" type="b">
+      <default>true</default>
+      <summary>Show Trash icon</summary>
+      <description>Display the Trash / Recycle Bin icon on the desktop.</description>
+    </key>
+
+    <key name="show-volumes" type="b">
+      <default>true</default>
+      <summary>Show mounted drives</summary>
+      <description>Display mounted removable drives and external volumes on the desktop.</description>
+    </key>
+
+    <key name="single-click-open" type="b">
+      <default>false</default>
+      <summary>Single-click to open items</summary>
+      <description>Open files and folders with a single click instead of a double click.</description>
+    </key>
+
+    <key name="confirm-delete" type="b">
+      <default>true</default>
+      <summary>Confirm permanent deletion</summary>
+      <description>Ask for confirmation before permanently deleting files.</description>
+    </key>
+
+    <key name="confirm-empty-trash" type="b">
+      <default>true</default>
+      <summary>Confirm emptying Trash</summary>
+      <description>Ask for confirmation before emptying the Trash.</description>
+    </key>
+
+    <key name="terminal-command" type="s">
+      <default>''</default>
+      <summary>Preferred terminal command</summary>
+      <description>Optional custom terminal command (leave empty for automatic detection such as Ptyxis, GNOME Console, or GNOME Terminal).</description>
+    </key>
+
+  </schema>
+</schemalist>

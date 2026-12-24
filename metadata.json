@@ -1,0 +1,11 @@
+{
+  "uuid": "desktop-icons-win@gnome-extensions.org",
+  "name": "Desktop Icons (Windows Style)",
+  "description": "Full-featured Windows-style desktop icons for GNOME Shell: grid drag-and-drop, auto-arrange, rubber-band multi-select, rich context menus, This PC drive & network viewer, Trash, shortcuts, image thumbnails, and keyboard shortcuts.",
+  "shell-version": [
+    "51"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.desktop-icons-win",
+  "version": 1,
+  "version-name": "1.0.0"
+}
